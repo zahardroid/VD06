@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анкета пользователя</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2em;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+        
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .result h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .result-item {
+            margin-bottom: 12px;
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+        }
+        
+        .result-label {
+            font-weight: 600;
+            color: #667eea;
+            display: inline-block;
+            min-width: 100px;
+        }
+        
+        .result-value {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Анкета пользователя</h1>
+        
+        <form method="POST" action="/">
+            <div class="form-group">
+                <label for="name">Имя:</label>
+                <input type="text" id="name" name="name" required 
+                       value="{{ name if submitted else '' }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="city">Город:</label>
+                <input type="text" id="city" name="city" required
+                       value="{{ city if submitted else '' }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="hobby">Хобби:</label>
+                <input type="text" id="hobby" name="hobby" required
+                       value="{{ hobby if submitted else '' }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="age">Возраст:</label>
+                <input type="number" id="age" name="age" required min="1" max="150"
+                       value="{{ age if submitted else '' }}">
+            </div>
+            
+            <button type="submit">Отправить</button>
+        </form>
+        
+        {% if submitted %}
+        <div class="result">
+            <h2>Введенные данные:</h2>
+            <div class="result-item">
+                <span class="result-label">Имя:</span>
+                <span class="result-value">{{ name }}</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Город:</span>
+                <span class="result-value">{{ city }}</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Хобби:</span>
+                <span class="result-value">{{ hobby }}</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Возраст:</span>
+                <span class="result-value">{{ age }} лет</span>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+
